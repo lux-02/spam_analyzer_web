@@ -58,3 +58,13 @@ certificates
 data/
 .claude/
 .github/
+
+# Cloudflare
+/.open-next
+/.wrangler
+.dev.vars*
+
+# 로컬 작업물 (분석 원본 메일, 에이전트 상태)
+/output/
+/.omc/
+/.playwright-cli/

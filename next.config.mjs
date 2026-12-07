@@ -1,3 +1,5 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false, // HMR 안정성을 위해 일시적으로 비활성화
@@ -9,6 +11,8 @@ const nextConfig = {
   },
   // 이미지 도메인 설정
   images: {
+    // Workers 에는 next/image 최적화 서버가 없다. 원본 이미지를 그대로 쓴다.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -83,12 +87,8 @@ const nextConfig = {
     };
     return config;
   },
-  // 환경 변수 설정 (Vercel 배포용)
-  env: {
-    SUPABASE_URL: process.env.SUPABASE_URL,
-    SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
-    VIRUSTOTAL_API_KEY: process.env.VIRUSTOTAL_API_KEY,
-  },
+  // (Cloudflare) 예전 `env` 블록은 VIRUSTOTAL_API_KEY 등을 빌드 때 번들에 박아 넣었다.
+  // Workers 에서는 서버 코드가 런타임 시크릿(process.env)을 직접 읽도록 뺐다.
   // ESLint 설정 - 빌드 시 경고와 오류 무시
   eslint: {
     ignoreDuringBuilds: true,
@@ -116,3 +116,5 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+initOpenNextCloudflareForDev();

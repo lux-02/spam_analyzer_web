@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spam-analyzer-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Vercel ran the functions in iad1 next to the Neon database (aws-us-east-1); keep server code there too.
+  "placement": { "mode": "targeted", "region": "aws:us-east-1" },
+  "observability": { "enabled": true },
+  "limits": { "cpu_ms": 60000 },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "spam-analyzer-web" }
+  ]
+}
