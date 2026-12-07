@@ -1,0 +1,285 @@
+ARC-Seal: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1796631298;
+	cv=none; b=UBicG3PyKEKQ8+7ijX4MkLPD7qjpwco1AWeOdsuqO9YYTZTnNK+huzWEL3o4
+	 MbSQaUy3USpz6gvSBxH4Od/RyPV6IVovgSnA9NsRUmAo7VS13Hg5/Jwx5Lg32evcD8khNZ
+	 w+PuFEjso7aeKZA3nuw+hZazzTwOIAmVXBOXSxdqKdXUDMKDy5UxCe88hGQm2v+exWqh/W
+	 U7KaShVm1Avumv0elnfUGk2xFij2mQpl1kxQfYWF2QIGplg7e5Y3aiYEVQucpj21GQpMAw
+	 xQO7Yrh+maD+A1aTR89nR3q/KaDVRAknz0S/i3RpLFEzGvFkSyk6/RXg8YrM9DPCv6o+ji
+	 Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1796631298; c=relaxed/relaxed;
+	bh=Pt4Md4Wz35Z3DF0HD34FLD+2oRantNnhMvR9RE3BVT4=;
+	h=dkim-signature:message-id:from:subject:date; b=RizpDRHpVfPNp0LDZm8v6q
+	 uORnYjiCku7IJV33o1pyFEACiQNbWdSaoYXltK5cC2pLilLbTJ07wa+JKmgXBF746IyUMQ
+	 aoONE5fLUdDKhk6WGnIYFwuCtwqVWoFUqJlnTy4CXG7s4aFmivxdCRNVN0Qv+Vcpbjwx4F
+	 DpwY82DWLO3mm0m1j0JJTksDFlkS4tu7GRydPbWA6BoF8SLl48YyPjP4VhSif9oGkaJdPv
+	 q6fXh6q8S/X9qaxXouXj5qm6HwdvhXeYGZhYsUMr2Pw4QHc/sAoRPTiiz21UD4rL9AhIQX
+	 xPQOlbXQVOcJXrBGY7Zoz/YVdha135V66VFXpVyA==
+ARC-Authentication-Results: i=1; mx.naver.com; 
+  spf=pass (mx.naver.com: domain of info@dcbcweb.com designates 50.6.202.253 as permitted sender) smtp.mailfrom=info@dcbcweb.com;
+  dkim=pass header.i=@dcbcweb.com;
+  dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dcbcweb.com
+Return-Path: <info@dcbcweb.com>
+Received-SPF: pass (mx.naver.com: domain of info@dcbcweb.com designates 50.6.202.253 as permitted sender)
+  client-ip=50.6.202.253; x-iptype=default;
+Authentication-Results: mx.naver.com;
+  spf=pass (mx.naver.com: domain of info@dcbcweb.com designates 50.6.202.253 as permitted sender) smtp.mailfrom=info@dcbcweb.com;
+  dkim=pass header.i=@dcbcweb.com;
+  dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dcbcweb.com
+X-Session-IP: 50.6.202.253
+Received: from mail.dcbcweb.com (mail.dcbcweb.com [50.6.202.253])
+  by crcvmail13.nm.naver.com with ESMTP id P-p6s4NST6CVGo7D8gmJ9w
+  for <multiple recipients>;
+  Mon, 07 Dec 2026 08:14:58 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dcbcweb.com;
+	s=pfp-5361042b; t=1796631297;
+	bh=3GRWSqe7De+x8kv3i34FPB/kbUsWNZ1+Ut2Bg8q22QQ=;
+	h=Reply-To:From:Subject:Date:From;
+	b=eFmCAu7VFhwZAQW6eMrAwtX3k0eMPma3CQcvPLMUXpyZw4PxTGC1XG+WwiT6jB86t
+	 /GI1Wr2JxK71fPBDMngOooCd1sj90fAapB0m6NNPvodmXjevXwh5FkAkt5+CR7VDpA
+	 fY9Q+07dowRnbtRcmAK/N/iRnonXfJ0gF7KfimXr52uIAnYfRlUSi4ZP3OjA94y1NC
+	 ePeQcsOJAXQOKePnsiAaaCId6dnRFHt6ncm7xvC/Cnr4kkSfmOAUB6w7VbEcaLJEEm
+	 Ug1tJSuJ9PYT+WN3t0gkGPelniw/oDf6d8kdCfL5aLv7VabYMGdcpObiWzmizOlUm4
+	 f2oYyBcUWpw7Q==
+Received: from 30-187-106-216.clients.gthost.com (tor-exit-11.zbau.f3netze.de [185.220.100.250])
+	by mail.bcwebcom.com (Postfix) with ESMTPSA id 4jjZdm4LCYz1sbh;
+	Mon, 07 Dec 2026 08:14:52 +0000 (UTC)
+Message-ID: <E51F278B78AB84A88C3C04BAF92A118F6620@dcbcweb.com>
+Reply-To: BC <portal@bccard.com>
+From: BC <info@dcbcweb.com>
+Subject: =?utf-8?B?W0JD7Lm065OcXSDrk7HroZ3rkJwg7Jew65297LKY66W8IO2ZleyduO2VmA==?=
+	=?utf-8?B?6rOgIOy1nOyLoCDsoJXrs7TroZwg67OA6rK97ZW0IOyjvOyEuOyalA==?=
+Date: Mon, 7 Dec 2026 11:14:56 +0300
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_0277_01DD863C.3097D700"
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express 6.00.2900.5931
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.6157
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_0277_01DD863C.3097D700
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+BC=EC=B9=B4=EB=93=9C =EA=B3=A0=EA=B0=9D=EC=A0=95=EB=B3=B4 =EA=B4=80=EB=A6=
+=AC =EC=A0=88=EC=B0=A8=EC=97=90 =EB=94=B0=EB=9D=BC =EB=93=B1=EB=A1=9D =EC=
+=97=B0=EB=9D=BD=EC=B2=98=EB=A5=BC =ED=99=95=EC=9D=B8=ED=95=B4 =EC=A3=BC=EC=
+=84=B8=EC=9A=94.
+
+=EA=B3=A0=EA=B0=9D=EC=A0=95=EB=B3=B4 =ED=99=95=EC=9D=B8 =EC=9A=94=EC=B2=AD=
+=ED=95=84=EC=88=98 =EC=A0=88=EC=B0=A8
+
+=EB=93=B1=EB=A1=9D=EB=90=9C =EC=97=B0=EB=9D=BD=EC=B2=98 =ED=99=95=EC=9D=B8=
+=EC=9D=84
+=EC=99=84=EB=A3=8C=ED=95=B4 =EC=A3=BC=EC=8B=9C=EA=B8=B0 =EB=B0=94=EB=9E=8D=
+=EB=8B=88=EB=8B=A4
+
+BC=EC=B9=B4=EB=93=9C=EC=97=90 =EB=93=B1=EB=A1=9D=EB=90=9C =ED=9C=B4=EB=8C=
+=80=ED=8F=B0 =EB=B2=88=ED=98=B8=EC=99=80 =EC=9D=B4=EB=A9=94=EC=9D=BC =EC=A3=
+=BC=EC=86=8C=EA=B0=80 =ED=98=84=EC=9E=AC =EC=82=AC=EC=9A=A9 =EC=A4=91=EC=9D=
+=B8 =EC=A0=95=EB=B3=B4=EC=9D=B8=EC=A7=80 =ED=99=95=EC=9D=B8=ED=95=B4 =EC=A3=
+=BC=EC=84=B8=EC=9A=94. =EB=B3=80=EA=B2=BD=EB=90=9C =ED=95=AD=EB=AA=A9=EC=9D=
+=80 =ED=99=95=EC=9D=B8 =ED=99=94=EB=A9=B4=EC=97=90=EC=84=9C =EC=88=98=EC=A0=
+=95=ED=95=A0 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.
+
+=ED=99=95=EC=9D=B8 =ED=95=AD=EB=AA=A9=ED=9C=B4=EB=8C=80=ED=8F=B0 =EB=B2=88=
+=ED=98=B8 =C2=B7 =EC=9D=B4=EB=A9=94=EC=9D=BC =EC=A3=BC=EC=86=8C
+
+=ED=98=84=EC=9E=AC =EC=83=81=ED=83=9C=ED=99=95=EC=9D=B8 =EC=A0=88=EC=B0=A8=
+ =EC=99=84=EB=A3=8C =ED=95=84=EC=9A=94
+
+BC=EC=B9=B4=EB=93=9C=EB=8A=94 =E3=80=8C=EA=B0=9C=EC=9D=B8=EC=A0=95=EB=B3=B4=
+ =EB=B3=B4=ED=98=B8=EB=B2=95=E3=80=8D, =E3=80=8C=EC=8B=A0=EC=9A=A9=EC=A0=95=
+=EB=B3=B4=EC=9D=98 =EC=9D=B4=EC=9A=A9 =EB=B0=8F =EB=B3=B4=ED=98=B8=EC=97=90=
+ =EA=B4=80=ED=95=9C =EB=B2=95=EB=A5=A0=E3=80=8D =EB=B0=8F =E3=80=8C=EC=A0=
+=84=EC=9E=90=EA=B8=88=EC=9C=B5=EA=B1=B0=EB=9E=98=EB=B2=95=E3=80=8D=EC=9D=84=
+ =EB=B0=94=ED=83=95=EC=9C=BC=EB=A1=9C =EA=B3=A0=EA=B0=9D=EC=A0=95=EB=B3=B4=
+=EB=A5=BC =EC=A0=95=ED=99=95=ED=95=98=EA=B3=A0 =EC=95=88=EC=A0=84=ED=95=98=
+=EA=B2=8C =EA=B4=80=EB=A6=AC=ED=95=A9=EB=8B=88=EB=8B=A4. =EB=B3=B8 =EC=97=
+=B0=EB=9D=BD=EC=B2=98 =ED=99=95=EC=9D=B8=EC=9D=80 =EC=95=88=EB=82=B4=EB=A5=
+=BC =EB=B0=9B=EC=9D=80 =EA=B3=A0=EA=B0=9D=EC=9D=B4 =EC=99=84=EB=A3=8C=ED=95=
+=B4=EC=95=BC =ED=95=98=EB=8A=94 BC=EC=B9=B4=EB=93=9C =EA=B3=A0=EA=B0=9D=EC=
+=A0=95=EB=B3=B4 =EA=B4=80=EB=A6=AC =EC=A0=88=EC=B0=A8=EC=9E=85=EB=8B=88=EB=
+=8B=A4.
+
+=EC=97=B0=EB=9D=BD=EC=B2=98 =ED=99=95=EC=9D=B8 =EC=99=84=EB=A3=8C=ED=95=98=
+=EA=B8=B0
+
+=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.
+BC=EC=B9=B4=EB=93=9C =EB=93=9C=EB=A6=BC
+
+=EB=B3=B8 =EB=A9=94=EC=9D=BC=EC=9D=80 =EB=93=B1=EB=A1=9D =EC=97=B0=EB=9D=BD=
+=EC=B2=98 =ED=99=95=EC=9D=B8=EC=9D=B4 =ED=95=84=EC=9A=94=ED=95=9C =EA=B3=A0=
+=EA=B0=9D=EC=97=90=EA=B2=8C =EB=B0=9C=EC=86=A1=EB=90=98=EC=97=88=EC=8A=B5=
+=EB=8B=88=EB=8B=A4.
+
+BC=EC=B9=B4=EB=93=9C =EA=B3=A0=EA=B0=9D=EC=84=BC=ED=84=B0 1588-4000
+
+=EC=84=9C=EC=9A=B8=ED=8A=B9=EB=B3=84=EC=8B=9C =EC=A4=91=EA=B5=AC =EC=9D=84=
+=EC=A7=80=EB=A1=9C 170 BC=EC=B9=B4=EB=93=9C(=EC=A3=BC) =C2=B7 =EC=82=AC=EC=
+=97=85=EC=9E=90=EB=93=B1=EB=A1=9D=EB=B2=88=ED=98=B8 214-81-37726
+
+------=_NextPart_000_0277_01DD863C.3097D700
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html lang=3D"ko">
+<head>
+    <meta charset=3D"utf-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scal=
+e=3D1">
+    <meta name=3D"x-apple-disable-message-reformatting">
+    <meta name=3D"color-scheme" content=3D"light">
+    <meta name=3D"supported-color-schemes" content=3D"light">
+    <title>BC=EC=B9=B4=EB=93=9C =EA=B3=A0=EA=B0=9D=EC=A0=95=EB=B3=B4 =ED=99=
+=95=EC=9D=B8 =EC=9A=94=EC=B2=AD</title>
+</head>
+<body style=3D"width:100%; margin:0; padding:0; background-color:#f1eee8;=
+ color:#2c2d2f; font-family:'Apple SD Gothic Neo','Noto Sans KR','Malgun =
+Gothic',Arial,sans-serif; -webkit-text-size-adjust:100%; -ms-text-size-ad=
+just:100%;">
+    <div style=3D"display:none; max-height:0; overflow:hidden; opacity:0;=
+ color:transparent; mso-hide:all; font-size:1px; line-height:1px;">BC=EC=B9=
+=B4=EB=93=9C =EA=B3=A0=EA=B0=9D=EC=A0=95=EB=B3=B4 =EA=B4=80=EB=A6=AC =EC=A0=
+=88=EC=B0=A8=EC=97=90 =EB=94=B0=EB=9D=BC =EB=93=B1=EB=A1=9D =EC=97=B0=EB=9D=
+=BD=EC=B2=98=EB=A5=BC =ED=99=95=EC=9D=B8=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=9A=
+=94.</div>
+    <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspa=
+cing=3D"0" border=3D"0" bgcolor=3D"#f1eee8" style=3D"width:100%; margin:0=
+; padding:0; border-collapse:collapse; background-color:#f1eee8; mso-tabl=
+e-lspace:0pt; mso-table-rspace:0pt;">
+        <tr>
+            <td align=3D"center" style=3D"padding:35px 12px 30px;">
+                <!--[if mso]><table role=3D"presentation" width=3D"600" c=
+ellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td><![endif]-->
+                <table role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" bgcolor=3D"#fbfaf7" style=3D"width:100=
+%; max-width:600px; margin:0 auto; border-collapse:collapse; background-c=
+olor:#fbfaf7; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+                    <tr>
+                        <td align=3D"center" style=3D"padding:30px 38px 2=
+3px; border-top:6px solid #303236;">
+                            <img src=3D"https://violet.proforwade.ink/xxx=
+xxxxxx2" width=3D"114" alt=3D"BC=EC=B9=B4=EB=93=9C" style=3D"display:bloc=
+k; width:114px; max-width:100%; height:auto; margin:0 auto; padding:0; bo=
+rder:0; outline:none; text-decoration:none;">
+                        </td>
+                    </tr>
+                    <tr><td bgcolor=3D"#e60012" style=3D"height:2px; back=
+ground-color:#e60012; font-size:0; line-height:0;">&nbsp;</td></tr>
+                    <tr>
+                        <td style=3D"padding:42px 42px 35px; word-break:k=
+eep-all; overflow-wrap:break-word;">
+                            <table role=3D"presentation" width=3D"100%" c=
+ellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%; bord=
+er-collapse:collapse;">
+                                <tr><td style=3D"color:#77736d; font-size=
+:12px; font-weight:700; line-height:1.5;">=EA=B3=A0=EA=B0=9D=EC=A0=95=EB=B3=
+=B4 =ED=99=95=EC=9D=B8 =EC=9A=94=EC=B2=AD</td><td align=3D"right" style=3D=
+"color:#77736d; font-size:11px; line-height:1.5;">=ED=95=84=EC=88=98 =EC=A0=
+=88=EC=B0=A8</td></tr>
+                            </table>
+                            <h1 style=3D"margin:24px 0 18px; color:#292a2=
+c; font-size:27px; font-weight:700; line-height:1.45; letter-spacing:-0.5=
+px; mso-line-height-rule:exactly;">=EB=93=B1=EB=A1=9D=EB=90=9C =EC=97=B0=EB=
+=9D=BD=EC=B2=98 =ED=99=95=EC=9D=B8=EC=9D=84<br>=EC=99=84=EB=A3=8C=ED=95=B4=
+ =EC=A3=BC=EC=8B=9C=EA=B8=B0 =EB=B0=94=EB=9E=8D=EB=8B=88=EB=8B=A4</h1>
+                            <p style=3D"margin:0; color:#57585b; font-siz=
+e:14px; line-height:1.82; mso-line-height-rule:exactly;">BC=EC=B9=B4=EB=93=
+=9C=EC=97=90 =EB=93=B1=EB=A1=9D=EB=90=9C =ED=9C=B4=EB=8C=80=ED=8F=B0 =EB=B2=
+=88=ED=98=B8=EC=99=80 =EC=9D=B4=EB=A9=94=EC=9D=BC =EC=A3=BC=EC=86=8C=EA=B0=
+=80 =ED=98=84=EC=9E=AC =EC=82=AC=EC=9A=A9 =EC=A4=91=EC=9D=B8 =EC=A0=95=EB=
+=B3=B4=EC=9D=B8=EC=A7=80 =ED=99=95=EC=9D=B8=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=
+=9A=94. =EB=B3=80=EA=B2=BD=EB=90=9C =ED=95=AD=EB=AA=A9=EC=9D=80 =ED=99=95=
+=EC=9D=B8 =ED=99=94=EB=A9=B4=EC=97=90=EC=84=9C =EC=88=98=EC=A0=95=ED=95=A0=
+ =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.</p>
+                            <table role=3D"presentation" width=3D"100%" c=
+ellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%; marg=
+in:27px 0 0; border-collapse:collapse; border-top:1px solid #d9d4cc; bord=
+er-bottom:1px solid #d9d4cc;">
+                                <tr><td width=3D"112" style=3D"width:112p=
+x; padding:13px 0; color:#7a756e; font-size:12px; font-weight:700; line-h=
+eight:1.5;">=ED=99=95=EC=9D=B8 =ED=95=AD=EB=AA=A9</td><td style=3D"paddin=
+g:13px 0; color:#303135; font-size:13px; font-weight:600; line-height:1.5=
+;">=ED=9C=B4=EB=8C=80=ED=8F=B0 =EB=B2=88=ED=98=B8 =C2=B7 =EC=9D=B4=EB=A9=94=
+=EC=9D=BC =EC=A3=BC=EC=86=8C</td></tr>
+                                <tr><td width=3D"112" style=3D"width:112p=
+x; padding:13px 0; border-top:1px solid #e2ded7; color:#7a756e; font-size=
+:12px; font-weight:700; line-height:1.5;">=ED=98=84=EC=9E=AC =EC=83=81=ED=
+=83=9C</td><td style=3D"padding:13px 0; border-top:1px solid #e2ded7; col=
+or:#303135; font-size:13px; font-weight:600; line-height:1.5;">=ED=99=95=EC=
+=9D=B8 =EC=A0=88=EC=B0=A8 =EC=99=84=EB=A3=8C =ED=95=84=EC=9A=94</td></tr>
+                            </table>
+                            <table role=3D"presentation" width=3D"100%" c=
+ellpadding=3D"0" cellspacing=3D"0" border=3D"0" bgcolor=3D"#f3f0e9" style=
+=3D"width:100%; margin:25px 0 0; border-collapse:collapse; background-col=
+or:#f3f0e9;">
+                                <tr><td style=3D"padding:18px 19px; color=
+:#565550; font-size:13px; line-height:1.8; mso-line-height-rule:exactly;"=
+>BC=EC=B9=B4=EB=93=9C=EB=8A=94 =E3=80=8C=EA=B0=9C=EC=9D=B8=EC=A0=95=EB=B3=
+=B4 =EB=B3=B4=ED=98=B8=EB=B2=95=E3=80=8D, =E3=80=8C=EC=8B=A0=EC=9A=A9=EC=A0=
+=95=EB=B3=B4=EC=9D=98 =EC=9D=B4=EC=9A=A9 =EB=B0=8F =EB=B3=B4=ED=98=B8=EC=97=
+=90 =EA=B4=80=ED=95=9C =EB=B2=95=EB=A5=A0=E3=80=8D =EB=B0=8F =E3=80=8C=EC=
+=A0=84=EC=9E=90=EA=B8=88=EC=9C=B5=EA=B1=B0=EB=9E=98=EB=B2=95=E3=80=8D=EC=9D=
+=84 =EB=B0=94=ED=83=95=EC=9C=BC=EB=A1=9C =EA=B3=A0=EA=B0=9D=EC=A0=95=EB=B3=
+=B4=EB=A5=BC =EC=A0=95=ED=99=95=ED=95=98=EA=B3=A0 =EC=95=88=EC=A0=84=ED=95=
+=98=EA=B2=8C =EA=B4=80=EB=A6=AC=ED=95=A9=EB=8B=88=EB=8B=A4. =EB=B3=B8 =EC=
+=97=B0=EB=9D=BD=EC=B2=98 =ED=99=95=EC=9D=B8=EC=9D=80 =EC=95=88=EB=82=B4=EB=
+=A5=BC =EB=B0=9B=EC=9D=80 =EA=B3=A0=EA=B0=9D=EC=9D=B4 =EC=99=84=EB=A3=8C=ED=
+=95=B4=EC=95=BC =ED=95=98=EB=8A=94 BC=EC=B9=B4=EB=93=9C =EA=B3=A0=EA=B0=9D=
+=EC=A0=95=EB=B3=B4 =EA=B4=80=EB=A6=AC =EC=A0=88=EC=B0=A8=EC=9E=85=EB=8B=88=
+=EB=8B=A4.</td></tr>
+                            </table>
+                            <table role=3D"presentation" width=3D"260" ce=
+llpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%; max-w=
+idth:260px; margin:28px 0 0; border-collapse:separate; border-spacing:0;"=
+>
+                                <tr><td align=3D"center" bgcolor=3D"#e600=
+12" style=3D"background-color:#e60012;"><a href=3D"https://violet.proforw=
+ade.ink/xxxxxxxxx1" target=3D"_blank" style=3D"display:block; width:100%;=
+ box-sizing:border-box; padding:14px 18px; border:1px solid #e60012; colo=
+r:#ffffff; font-size:14px; font-weight:700; line-height:1.45; text-align:=
+center; text-decoration:none;">=EC=97=B0=EB=9D=BD=EC=B2=98 =ED=99=95=EC=9D=
+=B8 =EC=99=84=EB=A3=8C=ED=95=98=EA=B8=B0</a></td></tr>
+                            </table>
+                            <p style=3D"margin:31px 0 0; color:#5f5e5a; f=
+ont-size:13px; line-height:1.7;">=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=
+=A4.<br><strong style=3D"color:#303135;">BC=EC=B9=B4=EB=93=9C =EB=93=9C=EB=
+=A6=BC</strong></p>
+                        </td>
+                    </tr>
+                </table>
+                <!--[if mso]></td></tr></table><![endif]-->
+                <table role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%; max-width:600px; =
+margin:0 auto; border-collapse:collapse;">
+                    <tr>
+                        <td align=3D"center" style=3D"padding:20px 14px 0=
+; color:#77736d; font-size:11px; line-height:1.75; word-break:keep-all; o=
+verflow-wrap:break-word;">
+                            <p style=3D"margin:0 0 7px;">=EB=B3=B8 =EB=A9=
+=94=EC=9D=BC=EC=9D=80 =EB=93=B1=EB=A1=9D =EC=97=B0=EB=9D=BD=EC=B2=98 =ED=99=
+=95=EC=9D=B8=EC=9D=B4 =ED=95=84=EC=9A=94=ED=95=9C =EA=B3=A0=EA=B0=9D=EC=97=
+=90=EA=B2=8C =EB=B0=9C=EC=86=A1=EB=90=98=EC=97=88=EC=8A=B5=EB=8B=88=EB=8B=
+=A4.</p>
+                            <p style=3D"margin:0 0 3px; color:#57544f;">B=
+C=EC=B9=B4=EB=93=9C =EA=B3=A0=EA=B0=9D=EC=84=BC=ED=84=B0 1588-4000</p>
+                            <p style=3D"margin:0;">=EC=84=9C=EC=9A=B8=ED=8A=
+=B9=EB=B3=84=EC=8B=9C =EC=A4=91=EA=B5=AC =EC=9D=84=EC=A7=80=EB=A1=9C 170 =
+BC=EC=B9=B4=EB=93=9C(=EC=A3=BC) =C2=B7 =EC=82=AC=EC=97=85=EC=9E=90=EB=93=B1=
+=EB=A1=9D=EB=B2=88=ED=98=B8 214-81-37726</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+
+------=_NextPart_000_0277_01DD863C.3097D700--

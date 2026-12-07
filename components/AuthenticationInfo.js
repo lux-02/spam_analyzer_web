@@ -74,11 +74,20 @@ const AuthenticationInfo = ({ emailData, className = "" }) => {
   const allPassed = spf === "pass" && dkim === "pass" && dmarc === "pass";
   const anyFailed = spf === "fail" || dkim === "fail" || dmarc === "fail";
 
+  const hasSenderSignals =
+    Array.isArray(emailData.risk?.signals) && emailData.risk.signals.length > 0;
+
+  const reassuring = allPassed && !hasSenderSignals;
+
   let statusMessage = "";
-  if (allPassed) {
-    statusMessage = "✅ 모든 인증이 정상적으로 통과되었습니다.";
+  if (allPassed && hasSenderSignals) {
+    // 공격자가 새로 산 도메인도 인증은 통과한다. 통과를 안심 신호로 보여 주지 않는다
+    statusMessage =
+      "인증은 모두 통과했지만 발신자 위장 신호가 있습니다. 인증 통과는 그 도메인에서 보냈다는 뜻일 뿐, 표시된 회사의 메일이라는 보증이 아닙니다.";
+  } else if (allPassed) {
+    statusMessage = "모든 인증이 정상적으로 통과되었습니다.";
   } else if (anyFailed) {
-    statusMessage = "⚠️ 일부 인증에 실패했습니다. 발신자를 신뢰할 수 없습니다.";
+    statusMessage = "일부 인증에 실패했습니다. 발신자를 신뢰할 수 없습니다.";
   }
 
   return (
@@ -99,13 +108,13 @@ const AuthenticationInfo = ({ emailData, className = "" }) => {
       {statusMessage && (
         <div
           className={`mt-4 p-4 rounded-lg border ${
-            allPassed
+            reassuring
               ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900 dark:border-green-800 dark:text-green-200"
               : "bg-yellow-50 border-yellow-200 text-yellow-800 dark:bg-yellow-900 dark:border-yellow-800 dark:text-yellow-200"
           }`}
         >
           <div className="flex items-center">
-            <span className="mr-2">{allPassed ? "✅" : "⚠️"}</span>
+            <span className="mr-2">{reassuring ? "✅" : "⚠️"}</span>
             {statusMessage}
           </div>
         </div>

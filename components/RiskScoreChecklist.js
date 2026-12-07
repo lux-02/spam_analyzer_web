@@ -102,6 +102,29 @@ const RiskScoreChecklist = ({ emailData, className = "" }) => {
     },
   ];
 
+  // 발신자 위장 신호: 인증을 모두 통과한 사칭 메일을 잡는 항목
+  const senderSignals = Array.isArray(emailData.risk.signals) ? emailData.risk.signals : [];
+  if (senderSignals.length === 0) {
+    riskFactors.push({
+      id: "sender_signals",
+      title: "발신자 위장 검사",
+      passed: true,
+      description:
+        "브랜드 사칭 도메인, 답장 주소 위장, 공식 도메인이 아닌 링크, 익명 네트워크 경유를 확인했고 해당 사항이 없습니다.",
+      deduction: 0,
+    });
+  } else {
+    senderSignals.forEach((signal) => {
+      riskFactors.push({
+        id: signal.id,
+        title: signal.title,
+        passed: false,
+        description: signal.description,
+        deduction: -signal.points,
+      });
+    });
+  }
+
   // 최신 LLM 스키마(intent/confidence/reasoning) 기반 항목
   if (emailData.llmAnalysis && emailData.llmAnalysis.intent) {
     const { intent, confidence, reasoning } = emailData.llmAnalysis;
@@ -147,7 +170,9 @@ const RiskScoreChecklist = ({ emailData, className = "" }) => {
   }
 
   // 모든 인증 통과 시 가산점
+  // 사칭 신호가 있으면 인증 통과를 안심 근거로 보여 주지 않는다
   const passedAll =
+    senderSignals.length === 0 &&
     emailData.spf === "pass" &&
     emailData.dkim === "pass" &&
     emailData.dmarc === "pass";

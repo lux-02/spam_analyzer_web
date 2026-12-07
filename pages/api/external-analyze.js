@@ -8,6 +8,7 @@ import {
   getEmailAttachments,
   analyzeEmailIntent,
 } from "@/utils/emailAnalyzer";
+import { analyzeSenderSignals } from "@/utils/senderSignals";
 import { isValidEmailRawData } from "@/utils/validators";
 import { guardAnalysisRequest } from "@/utils/analysisGuard";
 
@@ -94,15 +95,24 @@ export default async function handler(req, res) {
 
     let beacons = [];
     try {
-      beacons = checkBeaconImages(bodyAnalysis.body);
+      beacons = checkBeaconImages(bodyAnalysis.htmlBody || bodyAnalysis.body);
     } catch (beaconError) {
       console.error("비콘 이미지 체크 오류:", beaconError);
     }
 
+    const senderSignals = analyzeSenderSignals({
+      ...headerAnalysis,
+      links: bodyAnalysis.links,
+    });
+
     let llmAnalysis = null;
     try {
       if (bodyAnalysis.body) {
-        llmAnalysis = await analyzeEmailIntent(bodyAnalysis.body);
+        llmAnalysis = await analyzeEmailIntent(bodyAnalysis.body, {
+          ...headerAnalysis,
+          links: bodyAnalysis.links,
+          senderSignals,
+        });
       }
     } catch (llmError) {
       console.error("LLM 이메일 내용 분석 오류:", llmError);
@@ -117,12 +127,13 @@ export default async function handler(req, res) {
       attachments,
       beacons,
       llmAnalysis,
+      senderSignals,
       timestamp: new Date().toISOString(),
       source: "external-api",
     };
 
     const riskAnalysis = calculateRiskScore(
-      { ...headerAnalysis, llmAnalysis },
+      { ...headerAnalysis, llmAnalysis, senderSignals },
       { ...bodyAnalysis, llmAnalysis },
       attachments,
       beacons

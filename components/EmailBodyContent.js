@@ -654,6 +654,11 @@ const EmailBodyContent = ({
                   <span className="px-2 py-1 bg-blue-100 text-blue-800 dark:bg-blue-800 dark:text-blue-100 rounded mr-2">
                     OpenAI
                   </span>
+                  {emailData.llmAnalysis?.model && (
+                    <span className="mr-2 text-sm text-gray-700 dark:text-gray-200">
+                      {emailData.llmAnalysis.model}
+                    </span>
+                  )}
                   <span className="text-xs text-gray-500 dark:text-gray-400">
                     {new Date(emailData.timestamp).toLocaleString()}
                   </span>
